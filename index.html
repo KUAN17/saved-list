@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F5FC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="收藏">
+<title>收藏清單</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 解鎖 -->
+<section id="lock" class="lock" hidden>
+  <div class="lock-box">
+    <div class="lock-mark" aria-hidden="true"></div>
+    <h1>收藏清單</h1>
+    <p>輸入密碼解鎖。這台裝置會記住，下次不用再輸入。</p>
+    <form id="lock-form">
+      <input id="lock-pw" type="password" autocomplete="current-password" placeholder="密碼" required>
+      <button type="submit" class="btn-primary">解鎖</button>
+    </form>
+    <p id="lock-err" class="lock-err" role="alert"></p>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <!-- 每個畫面各自一個容器，一次只顯示一個 -->
+  <section id="pg-home" class="page" hidden></section>
+  <section id="pg-list" class="page" hidden></section>
+  <section id="pg-detail" class="page" hidden></section>
+  <section id="pg-settings" class="page" hidden></section>
+
+  <nav id="tabbar" class="tabbar" aria-label="主選單">
+    <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20H4z"/></svg><span>首頁</span></button>
+    <button data-tab="want"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>想去</span><i id="want-n"></i></button>
+    <button data-tab="been"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>去過</span><i id="been-n"></i></button>
+    <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>設定</span></button>
+  </nav>
+</div>
+
+<!-- 底部面板：篩選／去過紀錄 -->
+<div id="scrim" class="scrim" hidden></div>
+<section id="sheet" class="sheet" hidden role="dialog" aria-modal="true">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div id="sheet-body"></div>
+</section>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

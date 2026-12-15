@@ -1,0 +1,16 @@
+{
+  "name": "收藏清單",
+  "short_name": "收藏",
+  "description": "IG、FB、Threads 收藏貼文：想去／去過清單",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFE8E0",
+  "theme_color": "#EFE8E0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
